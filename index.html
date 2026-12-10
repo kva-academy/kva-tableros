@@ -691,7 +691,7 @@ function qrText(){
  t+=`\n\n${D.ele||'Electricista'}${D.mat?' - Mat. '+D.mat:''}${D.tel?'\nTel: '+D.tel:''}`;
  t=plain(t);return t.length>900?t.slice(0,897)+'...':t;
 }
-const VIEW='https://neoprintcatamarca.github.io/kva-tableros/';
+const VIEW='https://kva-academy.github.io/kva-tableros/';
 const b64u=u=>{let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const ub64=t=>{const b=atob(t.replace(/-/g,'+').replace(/_/g,'/'));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 async function zip(str){const cs=new CompressionStream('deflate-raw');const w=cs.writable.getWriter();w.write(new TextEncoder().encode(str));w.close();return new Uint8Array(await new Response(cs.readable).arrayBuffer())}
